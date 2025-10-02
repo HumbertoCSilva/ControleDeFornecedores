@@ -21,6 +21,11 @@ Este é um projeto web desenvolvido em Java com o framework Spring Boot para ger
     - Associar cada fornecedor a uma categoria pré-cadastrada.
     - Campos: Nome, Telefone, Email, Pedido Mínimo, Data de Entrega (descritivo).
 
+- **Nova Funcionalidade**
+- **Integração com WhatsApp:**
+  - Na lista de fornecedores, um botão "WhatsApp" permite iniciar uma conversa diretamente com o fornecedor para realizar um pedido rápido.
+
+
 - **Gerenciamento de Produtos (por Fornecedor):**
     - Para cada fornecedor, é possível cadastrar seus produtos associados.
     - Campos: Nome, Quantidade/Volume, Custo.
@@ -94,4 +99,4 @@ http://localhost:8080/fornecedores - Página principal com a lista de fornecedor
 http://localhost:8080/categorias - Página para gerenciamento das categorias.
 
 Autor:
-[Seu Nome Aqui]
+Humberto Clementino Silva

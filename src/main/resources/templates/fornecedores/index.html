@@ -10,7 +10,7 @@
     <h1>Fornecedores Cadastrados</h1>
     <hr>
     <a href="/fornecedores/novo" class="btn btn-primary mb-3">Cadastrar Novo Fornecedor</a>
-    <a href="/categorias" class="btn btn-info mb-3">Gerenciar Categorias</a> </div>
+    <a href="/categorias" class="btn btn-info mb-3">Gerenciar Categorias</a>
 
     <table class="table table-striped">
         <thead>
@@ -20,6 +20,7 @@
             <th>Email</th>
             <th>Categoria</th>
             <th>Ações</th>
+            <th>Pedido Rápido</th>
         </tr>
         </thead>
         <tbody>
@@ -31,6 +32,14 @@
             <td>
                 <a th:href="@{/fornecedores/editar/{id}(id=${fornecedor.id})}" class="btn btn-sm btn-warning">Editar</a>
                 <a th:href="@{/fornecedores/deletar/{id}(id=${fornecedor.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja deletar?')">Deletar</a>
+            </td>
+            <td>
+                <a th:if="${fornecedor.telefone != null and !fornecedor.telefone.isEmpty()}"
+                   th:href="${'https://wa.me/' + fornecedor.getNumeroWhatsapp()}"
+                   class="btn btn-sm btn-success"
+                   target="_blank">
+                    WhatsApp
+                </a>
             </td>
         </tr>
         </tbody>

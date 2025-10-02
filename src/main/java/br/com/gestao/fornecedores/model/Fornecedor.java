@@ -53,6 +53,24 @@ public class Fornecedor {
         this.categoria = categoria;
     }
 
+    /**
+     * Método que garante a formatação correta de um numero de whatsapp
+     * para encaminhar ao contato para pedidos
+     * @return
+     */
+    public String getNumeroWhatsapp() {
+        if(this.telefone == null || this.telefone.isBlank()) {
+            return "";
+        }
+        // remove tudo que não for número
+        String onlyDigits = this.telefone.replaceAll("[^0-9]", "");
+        // Se o número já tiver o código do país, retorna direto
+        if(onlyDigits.length() > 11) {
+            return onlyDigits;
+        }
+        // Adiciona o código do país (55 para o Brasil)
+        return "55" + onlyDigits;
+    }
 
 
     // Getters
